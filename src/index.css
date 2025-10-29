@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 96%;
+    --foreground: 240 6% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 6% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 6% 11%;
+
+    --primary: 240 6% 11%;
+    --primary-foreground: 0 0% 96%;
+
+    --secondary: 0 0% 75%;
+    --secondary-foreground: 240 6% 11%;
+
+    --muted: 0 0% 90%;
+    --muted-foreground: 240 4% 45%;
+
+    --accent: 349 77% 35%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 85%;
+    --input: 0 0% 85%;
+    --ring: 349 77% 35%;
+
+    --radius: 0.75rem;
+
+    /* Custom design tokens */
+    --charcoal: 240 6% 11%;
+    --charcoal-light: 240 4% 20%;
+    --crimson: 349 77% 35%;
+    --crimson-glow: 349 77% 45%;
+    --silver: 0 0% 75%;
+    --silver-glow: 0 0% 85%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--charcoal)) 0%, hsl(var(--charcoal-light)) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(var(--crimson)) 0%, hsl(var(--crimson-glow)) 100%);
+    --gradient-glass: linear-gradient(135deg, rgba(192, 192, 192, 0.1) 0%, rgba(192, 192, 192, 0.05) 100%);
+    
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsl(var(--crimson) / 0.3);
+    --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.1);
+    --shadow-elegant: 0 20px 60px rgba(0, 0, 0, 0.15);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 240 6% 11%;
+    --foreground: 0 0% 96%;
+
+    --card: 240 4% 15%;
+    --card-foreground: 0 0% 96%;
+
+    --popover: 240 4% 15%;
+    --popover-foreground: 0 0% 96%;
+
+    --primary: 0 0% 96%;
+    --primary-foreground: 240 6% 11%;
+
+    --secondary: 240 4% 20%;
+    --secondary-foreground: 0 0% 96%;
+
+    --muted: 240 4% 20%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 349 77% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 4% 25%;
+    --input: 240 4% 25%;
+    --ring: 349 77% 45%;
+
+    /* Custom tokens for dark mode */
+    --charcoal: 240 6% 11%;
+    --charcoal-light: 240 4% 20%;
+    --crimson: 349 77% 45%;
+    --crimson-glow: 349 77% 55%;
+    --silver: 0 0% 75%;
+    --silver-glow: 0 0% 85%;
+    
+    --shadow-glow: 0 0 60px hsl(var(--crimson) / 0.4);
+    --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.5);
+    --shadow-elegant: 0 20px 60px rgba(0, 0, 0, 0.7);
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/10 dark:bg-white/5 backdrop-blur-lg border border-white/20 dark:border-white/10;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent to-crimson-glow bg-clip-text text-transparent;
+  }
+
+  .glow-accent {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .parallax {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+}
